@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marriage Bureau Management System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>Marriage Bureau</h2>
+    <nav>
+        <a href="#" onclick="showPage('dashboard')">Home</a>
+        <a href="#" onclick="showPage('register')">Register</a>
+        <a href="#" onclick="showPage('directory')">Clients</a>
+        <a href="#" onclick="showPage('login')">Login</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h3>MAIN MENU</h3>
+        <a onclick="showPage('dashboard')">🏠 Dashboard</a>
+        <a onclick="showPage('register')">📝 Client Registration</a>
+        <a onclick="showPage('directory')">👥 Client Directory</a>
+        <a onclick="showPage('profile')">👤 Profile Details</a>
+        <a onclick="showPage('matching')">💑 Matchmaking</a>
+        <a onclick="showPage('inquiry')">📩 Inquiry Management</a>
+        <a onclick="showPage('messages')">💬 Communication</a>
+        <a onclick="showPage('stories')">❤️ Success Stories</a>
+        <a onclick="showPage('reports')">📊 Reports</a>
+        <a onclick="showPage('login')">🔐 Login / Register</a>
+    </aside>
+
+    <main class="content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <h1>Dashboard</h1>
+            <p>Welcome to Marriage Bureau Management System</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Clients</h3>
+                    <h2 id="totalClients">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Active Matches</h3>
+                    <h2 id="totalMatches">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Inquiries</h3>
+                    <h2 id="totalInquiries">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Success Stories</h3>
+                    <h2 id="totalStories">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENT REGISTRATION -->
+        <section id="register" class="page">
+            <h1>Client Registration</h1>
+
+            <form id="clientForm">
+                <label>Full Name</label>
+                <input type="text" id="name" required>
+
+                <label>Age</label>
+                <input type="number" id="age" min="18" required>
+
+                <label>Gender</label>
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <label>Address</label>
+                <textarea id="address" required></textarea>
+
+                <label>Education</label>
+                <input type="text" id="education">
+
+                <label>Occupation</label>
+                <input type="text" id="occupation">
+
+                <label>Partner Preference</label>
+                <textarea id="preference"></textarea>
+
+                <button type="submit">Register Client</button>
+            </form>
+        </section>
+
+        <!-- CLIENT DIRECTORY -->
+        <section id="directory" class="page">
+            <h1>Client Directory</h1>
+
+            <input type="text" id="search"
+                   placeholder="Search Client..."
+                   oninput="displayClients()">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="clientList"></tbody>
+            </table>
+        </section>
+
+        <!-- PROFILE DETAILS -->
+        <section id="profile" class="page">
+            <h1>Profile Details</h1>
+            <div id="profileDetails">
+                <p>Select a client from the Client Directory to view details.</p>
+            </div>
+        </section>
+
+        <!-- MATCHMAKING -->
+        <section id="matching" class="page">
+            <h1>Matchmaking Engine</h1>
+            <p>Find suitable matches based on age and gender.</p>
+
+            <label>Select Client</label>
+            <select id="matchClient"></select>
+
+            <button onclick="findMatches()">Find Matches</button>
+
+            <div id="matchResults"></div>
+        </section>
+
+        <!-- INQUIRY MANAGEMENT -->
+        <section id="inquiry" class="page">
+            <h1>Inquiry / Interest Management</h1>
+
+            <form id="inquiryForm">
+                <label>Client Name</label>
+                <input type="text" id="inquiryName" required>
+
+                <label>Interested In</label>
+                <input type="text" id="interestedIn" required>
+
+                <label>Inquiry Message</label>
+                <textarea id="inquiryMessage" required></textarea>
+
+                <button type="submit">Submit Inquiry</button>
+            </form>
+
+            <div id="inquiryList"></div>
+        </section>
+
+        <!-- COMMUNICATION SYSTEM -->
+        <section id="messages" class="page">
+            <h1>Communication System</h1>
+
+            <form id="messageForm">
+                <label>Sender Name</label>
+                <input type="text" id="sender" required>
+
+                <label>Message</label>
+                <textarea id="messageText" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            <div id="messageList"></div>
+        </section>
+
+        <!-- SUCCESS STORIES -->
+        <section id="stories" class="page">
+            <h1>Success Stories</h1>
+
+            <form id="storyForm">
+                <label>Couple Name</label>
+                <input type="text" id="coupleName" required>
+
+                <label>Success Story</label>
+                <textarea id="storyText" required></textarea>
+
+                <button type="submit">Add Story</button>
+            </form>
+
+            <div id="storyList"></div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page">
+            <h1>Reports</h1>
+            <div class="report-box">
+                <h3>Client Demographics</h3>
+                <p id="reportClients"></p>
+                <p id="reportMale"></p>
+                <p id="reportFemale"></p>
+                <p id="reportMatches"></p>
+                <p id="reportInquiries"></p>
+            </div>
+            <button onclick="updateDashboard()">Generate Report</button>
+        </section>
+
+        <!-- LOGIN / REGISTER -->
+        <section id="login" class="page">
+            <h1>Login / Register</h1>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="username" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Login</button>
+            </form>
+            <p id="loginResult"></p>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
